@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สายพันธุ์แมวทั้งหมด</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <h1>สายพันธุ์แมวทั้งหมด</h1>
+        <div class="header-search">
+            <input type="text" placeholder="ค้นหาแมว..." class="search-input">
+            <i class="fa fa-search search-icon"></i>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="filter-section">
+            <div class="filter-header">
+                <h2><i class="fa fa-filter"></i> ตัวกรอง</h2>
+                <span class="clear-filters" onclick="clearFilters()">ล้างทั้งหมด</span>
+            </div>
+
+            <div class="filter-group">
+                <h3><i class="fa fa-wallet"></i> งบประมาณ (บาท)</h3>
+                <div class="price-range-display">
+                    <input type="number" id="minPrice" min="0" max="100000" value="0">
+                    <span>-</span>
+                    <input type="number" id="maxPrice" min="0" max="100000" value="100000">
+                </div>
+                <div class="slider-wrapper">
+                    <div class="slider-track" id="price-slider-track"></div>
+                    <input type="range" class="slider" id="min-price-slider" min="0" max="100000" value="0">
+                    <input type="range" class="slider" id="max-price-slider" min="0" max="100000" value="100000">
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3><i class="fa fa-clock"></i> เวลาที่อยู่บ้าน (ชม./วัน)</h3>
+                <div class="time-range-display">
+                    <input type="number" id="minTime" min="0" max="24" value="0">
+                    <span>-</span>
+                    <input type="number" id="maxTime" min="0" max="24" value="24">
+                </div>
+                <div class="slider-wrapper">
+                    <div class="slider-track" id="time-slider-track"></div>
+                    <input type="range" class="slider" id="min-time-slider" min="0" max="24" value="0">
+                    <input type="range" class="slider" id="max-time-slider" min="0" max="24" value="24">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3><i class="fa fa-home"></i> พื้นที่เลี้ยง</h3>
+                <label><input type="checkbox" name="space" value="small"> คอนโด/อพาร์ตเมนต์</label>
+                <label><input type="checkbox" name="space" value="medium"> ทาวน์เฮาส์</label>
+                <label><input type="checkbox" name="space" value="large"> บ้านเดี่ยวมีพื้นที่</label>
+            </div>
+
+            <div class="filter-group">
+                <h3><i class="fa fa-comment-dots"></i> ชอบให้แมวเข้าหาหรือชอบเข้าหาแมว</h3>
+                <label><input type="checkbox" name="interaction" value="seeking"> ชอบให้แมวเข้าหา</label>
+                <label><input type="checkbox" name="interaction" value="initiating"> ชอบเข้าหาแมว</label>
+            </div>
+            
+            <div class="filter-group">
+                <h3><i class="fa fa-paw"></i> ระดับการดูแล</h3>
+                <label><input type="checkbox" name="care" value="easy"> ดูแลน้อย</label>
+                <label><input type="checkbox" name="care" value="medium"> ดูแลปานกลาง</label>
+                <label><input type="checkbox" name="care" value="hard"> ดูแลมาก</label>
+            </div>
+        </aside>
+
+        <main class="cat-cards-container">
+            </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
