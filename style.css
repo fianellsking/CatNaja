@@ -17,11 +17,12 @@ body {
     background-color: var(--light-blue);
     margin: 0;
     padding: 0;
+
     background-image: 
         radial-gradient(circle at 30px 40px, #b3e5fc 6px, transparent 0),   /* ลูกบอลฟ้าอ่อน */
         radial-gradient(circle at 120px 80px, #81d4fa 8px, transparent 0), /* ลูกบอลฟ้ากลาง */
         radial-gradient(circle at 200px 150px, #4dd0e1 10px, transparent 0),/* ลูกบอลฟ้าเข้ม */
-        radial-gradient(circle at 80px 180px, #80deea 7px, transparent 0);
+        radial-gradient(circle at 80px 180px, #80deea 7px, transparent 0); /* ลูกบอลน้ำทะเล */
     
     background-size: 220px 220px; /* ระยะการทำซ้ำ */
 }
@@ -33,6 +34,25 @@ body {
     align-items: center;
     height: 100vh;
     text-align: center;
+    background-image: 
+        radial-gradient(circle at 30px 40px, #b3e5fc 6px, transparent 0),   /* ลูกบอลฟ้าอ่อน */
+        radial-gradient(circle at 120px 80px, #81d4fa 8px, transparent 0), /* ลูกบอลฟ้ากลาง */
+        radial-gradient(circle at 200px 150px, #4dd0e1 10px, transparent 0),/* ลูกบอลฟ้าเข้ม */
+        radial-gradient(circle at 80px 180px, #80deea 7px, transparent 0); /* ลูกบอลน้ำทะเล */
+    
+    background-size: 220px 220px; /* ระยะการทำซ้ำ */
+    position: relative;
+}
+
+.landing-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
 }
 
 .landing-container {
@@ -40,114 +60,108 @@ body {
     padding: 50px 70px;
     border-radius: 12px;
     box-shadow: var(--shadow-light);
-    max-width: 600px;
-    animation: fadeIn 1s ease-in-out;
+    z-index: 2;
+    position: relative;
 }
 
 .landing-container h1 {
+    font-size: 2.5rem;
     color: var(--primary-blue);
-    font-size: 2.5em;
     margin-bottom: 10px;
 }
 
 .landing-container p {
+    font-size: 1.1rem;
     color: var(--medium-text);
     margin-bottom: 30px;
 }
 
-.landing-container:hover {
-    transform: scale(1.02);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
 .cta-button {
     display: inline-block;
-    padding: 15px 30px;
+    padding: 12px 25px;
     background-color: var(--accent-blue);
     color: white;
     text-decoration: none;
     border-radius: 8px;
-    font-size: 1.2em;
     font-weight: 500;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .cta-button:hover {
     background-color: var(--primary-blue);
     transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Header & Main Container Styles */
+/* Header & Main Container */
 .header {
-    width: 100%;
     background-color: var(--card-bg);
-    color: var(--primary-blue);
-    padding: 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    margin-bottom: 20px;
+    padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    box-shadow: var(--shadow-light);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
 .header h1 {
-    left: 50px;
+    font-size: 1.8rem;
+    color: var(--primary-blue);
     margin: 0;
-    font-size: 2.5em;
-    font-weight: 300;
 }
 
 .header-search {
-    right: 50px;
     position: relative;
+    display: flex;
+    align-items: center;
+    width: 300px;
 }
 
 .search-input {
-    padding: 10px 40px 10px 20px;
-    border-radius: 20px;
+    width: 100%;
+    padding: 10px 15px 10px 45px;
     border: 1px solid var(--border-color);
-    font-size: 1em;
-    outline: none;
+    border-radius: 25px;
+    font-size: 1rem;
     transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+    color: #a0a0a0;
 }
 
 .search-input:focus {
     border-color: var(--accent-blue);
-    box-shadow: 0 0 5px rgba(0, 170, 255, 0.5);
+    box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.2);
+    outline: none;
 }
 
 .search-icon {
     position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--primary-blue);
+    left: 15px;
+    color: var(--medium-text);
+    font-size: 1.1rem;
 }
 
 .main-container {
     display: flex;
-    width: 90%;
-    max-width: 1400px;
-    margin: 0 auto;
-    gap: 30px;
+    padding: 2rem;
+    gap: 2rem;
 }
 
 /* Filter Section */
 .filter-section {
-    width: 280px;
-    padding: 25px;
+    width: 300px;
     background-color: var(--card-bg);
+    padding: 25px;
     border-radius: 12px;
     box-shadow: var(--shadow-light);
-    align-self: flex-start;
+    flex-shrink: 0;
     position: sticky;
     top: 100px;
-    height: fit-content;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
 }
 
 .filter-header {
@@ -158,115 +172,143 @@ body {
 }
 
 .filter-header h2 {
-    margin: 0;
+    font-size: 1.4rem;
     color: var(--dark-text);
+    margin: 0;
 }
 
 .clear-filters {
-    font-size: 0.9em;
     color: var(--primary-blue);
+    font-weight: 500;
     cursor: pointer;
-    text-decoration: none;
+    font-size: 0.9rem;
     transition: color 0.2s ease;
 }
 
 .clear-filters:hover {
     color: var(--accent-blue);
-    text-decoration: underline;
 }
 
 .filter-group {
-    margin-bottom: 30px;
-    padding-bottom: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
     border-bottom: 1px solid var(--border-color);
 }
 
 .filter-group:last-child {
     border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
 }
 
 .filter-group h3 {
+    font-size: 1rem;
+    color: var(--dark-text);
     margin-top: 0;
-    font-size: 1.2em;
-    color: var(--primary-blue);
     margin-bottom: 15px;
-    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.filter-group h3 i {
+    margin-right: 8px;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
 }
 
 .filter-group label {
     display: block;
-    margin-bottom: 12px;
-    color: #333;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--medium-text);
     cursor: pointer;
-    transition: color 0.2s ease;
-}
-
-.filter-group label:hover {
-    color: var(--primary-blue);
 }
 
 .filter-group input[type="checkbox"] {
-    margin-right: 10px;
-    accent-color: var(--accent-blue);
-    cursor: pointer;
+    margin-right: 8px;
+    accent-color: var(--primary-blue);
 }
 
-/* Time Range & Slider Styles */
-.time-range-display {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
-}
-.time-range-display input {
-    width: 90px;
-    text-align: center;
+/* Dropdown style */
+.filter-select {
+    width: 100%;
+    padding: 10px 15px;
     border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 8px;
-    font-size: 1em;
-    outline: none;
-    transition: all 0.2s ease;
-}
-.time-range-display input:focus {
-    border-color: var(--accent-blue);
-    box-shadow: 0 0 5px rgba(0, 170, 255, 0.5);
-}
-.time-range-display span {
+    border-radius: 8px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1rem;
     color: var(--medium-text);
-    margin: 0 10px;
+    background-color: var(--card-bg);
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555' width='24px' height='24px'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
 }
 
-.slider-wrapper {
+.filter-select:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(0, 170, 255, 0.2);
+    outline: none;
+}
+
+/* Slider and Input Fields */
+/* Slider and Input Fields */
+.price-range-display, .time-range-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.price-range-display input, .time-range-display input {
+    width: calc(50% - 20px);
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.slider-container {
     position: relative;
-    height: 30px;
-    margin-bottom: 20px;
+    width: 100%;
+    height: 25px;
 }
 
 .slider-track {
     position: absolute;
+    width: 100%;
+    height: 5px;
+    border-radius: 5px;
+    background: #ddd;
     top: 50%;
     transform: translateY(-50%);
-    height: 6px;
-    background: #ddd;
+}
+
+.slider-range {
+    position: absolute;
+    height: 5px;
+    background: var(--primary-blue);
     border-radius: 5px;
-    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
 }
 
 .slider {
-    position: absolute;
-    width: 100%;
     -webkit-appearance: none;
-    height: 6px;
+    width: 100%;
+    height: 5px;
     background: transparent;
     border-radius: 5px;
     outline: none;
     pointer-events: none;
-    margin: 0;
+    position: absolute;
     top: 50%;
     transform: translateY(-50%);
+    z-index: 2;
+    margin: 0;
 }
 
 .slider::-webkit-slider-thumb {
@@ -297,246 +339,178 @@ body {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     transition: all 0.2s ease;
 }
-.slider::-moz-range-thumb:hover {
-    background: var(--primary-blue);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
 
 /* Cat Cards Section */
 .cat-cards-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 25px;
     flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
 }
 
 .cat-card {
     background-color: var(--card-bg);
     border-radius: 12px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
     overflow: hidden;
-    text-align: center;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
-    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
 }
 
 .cat-card:hover {
-    transform: translateY(-10px) scale(1.02);
+    transform: translateY(-10px);
     box-shadow: var(--shadow-hover);
 }
 
 .cat-card img {
     width: 100%;
-    height: 250px;
+    height: 200px;
     object-fit: cover;
+    display: block;
 }
 
 .cat-card-info {
-    padding: 20px;
+    padding: 15px;
+    flex-grow: 1;
 }
 
 .cat-card-info h3 {
-    margin: 0;
-    font-size: 1.4em;
+    font-size: 1.25rem;
     color: var(--dark-text);
-    font-weight: 600;
+    margin: 0 0 10px;
 }
 
 .cat-card-info p {
+    font-size: 0.9rem;
     color: var(--medium-text);
-    font-size: 1em;
-    margin-top: 8px;
+    margin: 0;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
 }
 
-/* Details Page Styles */
-/* ... (โค้ด CSS เดิมทั้งหมด) ... */
-
-/* Details Page Styles */
+/* Details Page */
 .details-container {
     max-width: 900px;
-    margin: 40px auto;
+    margin: 30px auto;
     background-color: var(--card-bg);
+    padding: 40px;
     border-radius: 12px;
     box-shadow: var(--shadow-light);
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box; /* ทำให้ padding ไม่เพิ่มขนาดรวม */
+    text-align: center;
+}
+
+.back-button {
+    display: block;
+    text-align: left;
+    color: var(--primary-blue);
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.back-button:hover {
+    color: var(--accent-blue);
+}
+
+.back-button i {
+    margin-right: 8px;
 }
 
 .details-image {
     width: 100%;
-    max-height: 400px;
+    height: 400px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 12px;
     margin-bottom: 20px;
-    margin-top: 20px;
 }
 
 .details-container h2 {
-    color: var(--primary-blue);
-    font-size: 2.5em;
+    font-size: 2.2rem;
+    color: var(--dark-text);
     margin-bottom: 10px;
-    font-weight: 600;
 }
 
-.details-container .cat-description {
+.cat-description {
+    font-size: 1rem;
     color: var(--medium-text);
-    font-size: 1.1em;
     line-height: 1.6;
+    margin-bottom: 30px;
     text-align: justify;
-    margin-bottom: 30px; /* เพิ่มระยะห่างด้านล่าง */
 }
 
 .details-info {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* แบ่งเป็น 2 คอลัมน์ */
-    gap: 20px; /* เพิ่มระยะห่างระหว่างกล่องข้อมูล */
-    width: 100%;
-    margin-top: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    text-align: left;
 }
 
 .info-box {
     background-color: var(--light-blue);
-    padding: 15px 20px; /* เพิ่ม padding ซ้าย-ขวา */
+    padding: 20px;
     border-radius: 8px;
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
 }
 
 .info-box h4 {
-    margin: 0;
-    color: var(--dark-text);
-    font-size: 1em;
+    font-size: 1.1rem;
+    color: var(--primary-blue);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+}
+
+.info-box h4 i {
+    margin-right: 8px;
 }
 
 .info-box p {
-    margin: 5px 0 0;
-    font-size: 1.2em;
-    font-weight: 500;
-    color: var(--primary-blue);
-}
-
-.details-info .full-width {
-    grid-column: span 2; /* ทำให้กล่องนี้เต็ม 2 คอลัมน์ */
-}
-
-.back-button {
-    margin-top: 30px;
-    padding: 10px 20px;
-    background-color: var(--primary-blue);
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background-color 0.3s ease;
-}
-
-.back-button:hover {
-    background-color: #005f99;
-}
-
-/* ... (โค้ด CSS เดิมทั้งหมด) ... */
-
-/* Time Range & Slider Styles (ปรับปรุงเพื่อให้ใช้กับ Price ได้ด้วย) */
-.time-range-display, .price-range-display {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
-}
-.time-range-display input, .price-range-display input {
-    width: 90px;
-    text-align: center;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 8px;
-    font-size: 1em;
-    outline: none;
-    transition: all 0.2s ease;
-}
-.time-range-display input:focus, .price-range-display input:focus {
-    border-color: var(--accent-blue);
-    box-shadow: 0 0 5px rgba(0, 170, 255, 0.5);
-}
-.time-range-display span, .price-range-display span {
-    color: var(--medium-text);
-    margin: 0 10px;
-}
-
-.slider-wrapper {
-    position: relative;
-    height: 30px;
-    margin-bottom: 20px;
-}
-
-.slider-track {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 6px;
-    background: #ddd;
-    border-radius: 5px;
-    width: 100%;
-}
-
-.slider {
-    position: absolute;
-    width: 100%;
-    -webkit-appearance: none;
-    height: 6px;
-    background: transparent;
-    border-radius: 5px;
-    outline: none;
-    pointer-events: none;
+    font-size: 1rem;
+    color: var(--dark-text);
     margin: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    font-weight: 500;
 }
 
-.slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 18px;
-    height: 18px;
-    background: var(--accent-blue);
-    border-radius: 50%;
-    cursor: pointer;
-    pointer-events: all;
-    border: 3px solid #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    transition: all 0.2s ease;
-}
-.slider::-webkit-slider-thumb:hover {
-    background: var(--primary-blue);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+.full-width {
+    grid-column: 1 / -1;
 }
 
-.slider::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    background: var(--accent-blue);
-    border-radius: 50%;
-    cursor: pointer;
-    pointer-events: all;
-    border: 3px solid #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    transition: all 0.2s ease;
-}
-.slider::-moz-range-thumb:hover {
-    background: var(--primary-blue);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+        padding: 1rem;
+    }
 
-.sidebar {
-    position: fixed; /* ทำให้แถบตัวกรองติดอยู่กับหน้าจอ */
-    top: 20px;       /* ระยะห่างจากขอบด้านบน */
-    bottom: 20px;    /* ระยะห่างจากขอบด้านล่าง */
-    left: 20px;      /* ระยะห่างจากขอบด้านซ้าย */
-    overflow-y: auto; /* ทำให้สามารถเลื่อนได้ในแนวตั้ง */
-    /* ส่วนอื่น ๆ ของ sidebar ยังคงเดิม */
-    width: 250px;
-    padding: 20px;
-    background-color: var(--light-background);
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
+    .filter-section {
+        position: static;
+        width: 100%;
+        height: auto;
+        margin-bottom: 1rem;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .header-search {
+        width: 100%;
+    }
+
+    .details-container {
+        padding: 20px;
+        margin: 15px;
+    }
+
+    .details-image {
+        height: 300px;
+    }
 }

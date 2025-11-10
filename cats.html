@@ -24,31 +24,74 @@
             </div>
 
             <div class="filter-group">
-                <h3><i class="fa fa-wallet"></i> งบประมาณ (บาท)</h3>
+                <h3><i class="fa fa-wallet"></i> ค่าตัวแมว (บาท)</h3>
                 <div class="price-range-display">
                     <input type="number" id="minPrice" min="0" max="100000" value="0">
                     <span>-</span>
                     <input type="number" id="maxPrice" min="0" max="100000" value="100000">
                 </div>
-                <div class="slider-wrapper">
+                <div class="slider-container">
                     <div class="slider-track" id="price-slider-track"></div>
                     <input type="range" class="slider" id="min-price-slider" min="0" max="100000" value="0">
                     <input type="range" class="slider" id="max-price-slider" min="0" max="100000" value="100000">
                 </div>
             </div>
-            
+
             <div class="filter-group">
-                <h3><i class="fa fa-clock"></i> เวลาที่อยู่บ้าน (ชม./วัน)</h3>
-                <div class="time-range-display">
-                    <input type="number" id="minTime" min="0" max="24" value="0">
-                    <span>-</span>
-                    <input type="number" id="maxTime" min="0" max="24" value="24">
-                </div>
-                <div class="slider-wrapper">
-                    <div class="slider-track" id="time-slider-track"></div>
-                    <input type="range" class="slider" id="min-time-slider" min="0" max="24" value="0">
-                    <input type="range" class="slider" id="max-time-slider" min="0" max="24" value="24">
-                </div>
+                <h3><i class="fa fa-clock"></i> เวลาที่มีให้แมว</h3>
+                <select class="filter-select" id="time-select">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="low">น้อย (1-4 ชม.)</option>
+                    <option value="medium">กลาง (4-8 ชม.)</option>
+                    <option value="high">มาก (8+ ชม.)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h3><i class="fa fa-bolt"></i> ความซนของแมว</h3>
+                <select class="filter-select" id="mischievousness-select">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="low">รักสงบ</option>
+                    <option value="medium">ปานกลาง</option>
+                    <option value="high">ซนมาก</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h3><i class="fa fa-user-times"></i> แพ้ขน</h3>
+                <select class="filter-select" id="fur-allergy-select">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="yes">เหมาะสำหรับคนแพ้ขน</option>
+                    <option value="no">ไม่เหมาะสำหรับคนแพ้ขน</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h3><i class="fa fa-volume-up"></i> อัตราการร้อง</h3>
+                <select class="filter-select" id="meow-rate-select">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="low">ร้องไม่บ่อย</option>
+                    <option value="medium">ร้องปานกลาง</option>
+                    <option value="high">ร้องบ่อย</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h3><i class="fa fa-graduation-cap"></i> ประสบการณ์การเลี้ยง</h3>
+                <select class="filter-select" id="experience-select">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="beginner">มือใหม่</option>
+                    <option value="experienced">มีประสบการณ์</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h3><i class="fa fa-thermometer-half"></i> อุณหภูมิภายในที่เลี้ยง</h3>
+                <select class="filter-select" id="temp-select">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="cool">เย็น</option>
+                    <option value="warm">อบอุ่น</option>
+                </select>
             </div>
 
             <div class="filter-group">
@@ -72,8 +115,8 @@
             </div>
         </aside>
 
-        <main class="cat-cards-container">
-            </main>
+        <section class="cat-cards-container">
+            </section>
     </div>
 
     <script src="script.js"></script>
